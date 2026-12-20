@@ -55,6 +55,24 @@
     "typescript_check": "npm run check:remotion / tsc --noEmit passed",
     "remotion_versions_check": "passed; all Remotion packages at 4.0.550"
   },
+  "reusable_sandbox_setup": {
+    "status": "verified",
+    "root_entrypoint": "setup.sh",
+    "project_entrypoint": "stickman-psych-pipeline/setup.sh",
+    "python_lockfile": "stickman-psych-pipeline/requirements-lock.txt (51 exact pins tested on Python 3.11)",
+    "node_lockfile": "stickman-psych-pipeline/package-lock.json; setup uses npm ci",
+    "recreates_after_reset": [".venv", "node_modules", "local eSpeak NG build when missing"],
+    "local_must_haves_checked": ["bundled IBM Plex Sans Arabic Regular/Bold", "imageio-ffmpeg FFmpeg with libx264 and AAC"],
+    "chromium": {
+      "downloaded_by_default": false,
+      "opt_in": "SANDBOX_CHECK_REMOTION_CHROMIUM=1 bash setup.sh",
+      "purpose": "Best-effort Remotion browser/UI or file inspection only",
+      "failure_is_nonfatal": true,
+      "never_replaces_local_ffmpeg_or_arabic_fonts": true
+    },
+    "setup_does_not_render": true,
+    "verification": "bash setup.sh completed successfully; Python lock satisfied, npm ci and TypeScript check passed, local FFmpeg/fonts/eSpeak verified; no render started."
+  },
   "assets": {
     "arabic_font_regular": {
       "path": "stickman-psych-pipeline/assets/fonts/IBMPlexSansArabic-Regular.ttf",
@@ -187,7 +205,8 @@
   "full_episode_render_started": false,
   "delivery": {
     "files_to_commit": [
-      "stickman-psych-pipeline/",
+      "setup.sh",
+      "stickman-psych-pipeline/ (including requirements-lock.txt)",
       "workspace/env-report.json"
     ],
     "required_branch": "arena/e5fe4c6d-repo",
