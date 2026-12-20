@@ -13,7 +13,7 @@
     "status_at_start": "clean",
     "tracked_inventory_at_start": ["README.md"],
     "delivery_scope": "current branch only; sample and setup files; no full-episode render",
-    "commit_and_push_status_at_report_creation": "pending"
+    "commit_and_push_status_at_report_creation": "artifacts_committed_and_pushed_to_origin"
   },
   "environment": {
     "python": "3.11.2",
@@ -192,6 +192,7 @@
     ],
     "required_branch": "arena/e5fe4c6d-repo",
     "push_target": "origin/arena/e5fe4c6d-repo only",
-    "commit_and_push_status": "pending"
+    "commit_and_push_status": "success",
+    "delivery_commit": "f6af584414e1d5d5b953e09c88e69a09f0cb4acd"
   }
 }
