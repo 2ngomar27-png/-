@@ -1,0 +1,102 @@
+{
+  "video_id": "psych_001_review",
+  "provider_used": [
+    "espeak-ng"
+  ],
+  "provider_attempts": [
+    {
+      "provider": "edge-tts",
+      "status": "skipped",
+      "reason": "Endpoint probe was blocked by an outbound TLS reset; edge_enabled=false."
+    },
+    {
+      "provider": "piper",
+      "status": "unavailable",
+      "reason": "piper-tts is installed, but no Arabic ONNX voice model/config is cached; voice downloads are outside the permitted network hosts."
+    },
+    {
+      "provider": "espeak-ng",
+      "status": "ready",
+      "voice": "ar",
+      "version": "1.52.0"
+    }
+  ],
+  "espeak_rate_wpm": 200,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "start_seconds": 0.0,
+      "speech_end_seconds": 4.375011,
+      "end_seconds": 4.495011,
+      "speech_duration_seconds": 4.375011,
+      "provider": "espeak-ng",
+      "audio_file": "workspace/audio/scenes/scene_01.wav",
+      "narration_display": "هل تؤجل مهمة مهمة، ويمضي يومك دون أن تبدأ؟",
+      "narration_vocalized": "هَلْ تُؤَجِّلُ مَهَمَّةً مُهِمَّةً، وَيَمْضِي يَوْمُكَ مِنْ دُونِ أَنْ تَبْدَأَ؟"
+    },
+    {
+      "scene_id": 2,
+      "start_seconds": 4.495011,
+      "speech_end_seconds": 8.348844,
+      "end_seconds": 8.468844,
+      "speech_duration_seconds": 3.853832,
+      "provider": "espeak-ng",
+      "audio_file": "workspace/audio/scenes/scene_02.wav",
+      "narration_display": "أحيانًا، تبدو البداية أكبر من المهمة نفسها.",
+      "narration_vocalized": "أَحْيانًا، تَبْدُو البِدَايَةُ أَكْبَرَ مِنَ المُهِمَّةِ نَفْسِها."
+    },
+    {
+      "scene_id": 3,
+      "start_seconds": 8.468844,
+      "speech_end_seconds": 13.685669,
+      "end_seconds": 13.805669,
+      "speech_duration_seconds": 5.216825,
+      "provider": "espeak-ng",
+      "audio_file": "workspace/audio/scenes/scene_03.wav",
+      "narration_display": "قاعدة الدقيقتين تصغّرها: ابدأ بخطوة لا تتجاوز دقيقتين.",
+      "narration_vocalized": "قاعِدَةُ الدَّقيقَتَيْنِ تُصَغِّرُها: اِبْدَأْ بِخُطْوَةٍ لا تَتَجاوَزُ دَقيقَتَيْنِ."
+    },
+    {
+      "scene_id": 4,
+      "start_seconds": 13.805669,
+      "speech_end_seconds": 17.873197,
+      "end_seconds": 17.993197,
+      "speech_duration_seconds": 4.067528,
+      "provider": "espeak-ng",
+      "audio_file": "workspace/audio/scenes/scene_04.wav",
+      "narration_display": "افتح الملف، اكتب العنوان، أو ارتد حذاءك.",
+      "narration_vocalized": "اِفْتَحِ المِلَفَّ، اُكْتُبِ العُنْوانَ، أَوِ ارْتَدِ حِذاءَكَ."
+    },
+    {
+      "scene_id": 5,
+      "start_seconds": 17.993197,
+      "speech_end_seconds": 22.708345,
+      "end_seconds": 22.828345,
+      "speech_duration_seconds": 4.715147,
+      "provider": "espeak-ng",
+      "audio_file": "workspace/audio/scenes/scene_05.wav",
+      "narration_display": "لا تطلب من نفسك كل شيء. ابدأ، وخذ الخطوة التالية.",
+      "narration_vocalized": "لا تُطالِبْ نَفْسَكَ بِكُلِّ شَيْءٍ؛ اِبْدَأْ، وَخُذِ الخُطْوَةَ التَّالِيَةَ."
+    },
+    {
+      "scene_id": 6,
+      "start_seconds": 22.828345,
+      "speech_end_seconds": 26.640998,
+      "end_seconds": 26.640998,
+      "speech_duration_seconds": 3.812653,
+      "provider": "espeak-ng",
+      "audio_file": "workspace/audio/scenes/scene_06.wav",
+      "narration_display": "دقيقتان الآن. اختر مهمة واحدة، وابدأ.",
+      "narration_vocalized": "دَقيقَتانِ الآنَ. اِخْتَرْ مُهِمَّةً واحِدَةً، وَابْدَأْ."
+    }
+  ],
+  "audio_file": "output/review/psych_001_narration_arabic.wav",
+  "audio_sample_rate_hz": 48000,
+  "audio_channels": 1,
+  "audio_duration_seconds": 26.641,
+  "video_duration_seconds": 27.061,
+  "visual_end_hold_seconds": 0.42,
+  "audio_speed_or_time_stretch_applied": false,
+  "original_audio_found": false,
+  "timing_method": "Measured WAV frames for each synthesized sentence, concatenated without tempo filters; 120 ms inter-scene silence; captions are sentence-level, not word-level."
+}

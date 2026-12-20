@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "video_id": "psych_001_review",
+  "status": "not_run_model_unavailable",
+  "timing_method": "sentence-level caption windows aligned to measured scene WAVs; word-level transcription unavailable",
+  "fallback_reason": "Model weights not cached at workspace/models/faster-whisper-tiny; network policy does not allow model downloads from Hugging Face.",
+  "word_level": false,
+  "right_to_left_ass_override": "UTF-8 Arabic remains in logical order for libass/FriBidi; Pillow renderer uses arabic_reshaper then python-bidi",
+  "events": [
+    {
+      "scene_id": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 4.375011,
+      "text": "هل تؤجل مهمة مهمة، ويمضي يومك دون أن تبدأ؟",
+      "kind": "sentence",
+      "timing_source": "measured_sentence_clip_window_not_word_level"
+    },
+    {
+      "scene_id": 2,
+      "start_seconds": 4.495011,
+      "end_seconds": 8.348844,
+      "text": "أحيانًا، تبدو البداية أكبر من المهمة نفسها.",
+      "kind": "sentence",
+      "timing_source": "measured_sentence_clip_window_not_word_level"
+    },
+    {
+      "scene_id": 3,
+      "start_seconds": 8.468844,
+      "end_seconds": 13.685669,
+      "text": "قاعدة الدقيقتين تصغّرها: ابدأ بخطوة لا تتجاوز دقيقتين.",
+      "kind": "sentence",
+      "timing_source": "measured_sentence_clip_window_not_word_level"
+    },
+    {
+      "scene_id": 4,
+      "start_seconds": 13.805669,
+      "end_seconds": 17.873197,
+      "text": "افتح الملف، اكتب العنوان، أو ارتد حذاءك.",
+      "kind": "sentence",
+      "timing_source": "measured_sentence_clip_window_not_word_level"
+    },
+    {
+      "scene_id": 5,
+      "start_seconds": 17.993197,
+      "end_seconds": 22.708345,
+      "text": "لا تطلب من نفسك كل شيء. ابدأ، وخذ الخطوة التالية.",
+      "kind": "sentence",
+      "timing_source": "measured_sentence_clip_window_not_word_level"
+    },
+    {
+      "scene_id": 6,
+      "start_seconds": 22.828345,
+      "end_seconds": 26.640998,
+      "text": "دقيقتان الآن. اختر مهمة واحدة، وابدأ.",
+      "kind": "sentence",
+      "timing_source": "measured_sentence_clip_window_not_word_level"
+    }
+  ],
+  "ass_file": "workspace/captions.ass"
+}

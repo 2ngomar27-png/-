@@ -1,0 +1,11 @@
+# Arabic TTS, RTL drawing, captions, and FFmpeg helper tools.
+edge-tts>=7.0,<8
+arabic-reshaper>=3.0,<4
+python-bidi>=0.6,<1
+Pillow>=10,<14
+CairoSVG>=2.7,<3
+faster-whisper>=1.1,<2
+imageio-ffmpeg>=0.5,<1
+PyYAML>=6,<7
+piper-tts>=1.9,<2
+cmake>=3.27,<5

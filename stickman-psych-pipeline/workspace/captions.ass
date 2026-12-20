@@ -1,0 +1,20 @@
+﻿[Script Info]
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+YCbCr Matrix: TV.601
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,IBM Plex Sans Arabic,54,&H00FFFFFF,&H00395EE6,&H001D3557,&HCC1D3557,1,0,0,0,100,100,0,0,1,2,0,2,96,96,66,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.38,Default,,96,96,66,,{\q2\an2}هل تؤجل مهمة مهمة، ويمضي يومك دون أن تبدأ؟
+Dialogue: 0,0:00:04.50,0:00:08.35,Default,,96,96,66,,{\q2\an2}أحيانًا، تبدو البداية أكبر من المهمة نفسها.
+Dialogue: 0,0:00:08.47,0:00:13.69,Default,,96,96,66,,{\q2\an2}قاعدة الدقيقتين تصغّرها: ابدأ بخطوة لا تتجاوز دقيقتين.
+Dialogue: 0,0:00:13.81,0:00:17.87,Default,,96,96,66,,{\q2\an2}افتح الملف، اكتب العنوان، أو ارتد حذاءك.
+Dialogue: 0,0:00:17.99,0:00:22.71,Default,,96,96,66,,{\q2\an2}لا تطلب من نفسك كل شيء. ابدأ، وخذ الخطوة التالية.
+Dialogue: 0,0:00:22.83,0:00:26.64,Default,,96,96,66,,{\q2\an2}دقيقتان الآن. اختر مهمة واحدة، وابدأ.

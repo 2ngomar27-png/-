@@ -1,0 +1,197 @@
+{
+  "report_version": 2,
+  "audited_at": "2026-11-30",
+  "phase": "environment_installed_smoke_tests_passed_review_sample_rendered",
+  "repository": {
+    "root": "/home/user/-",
+    "project": "stickman-psych-pipeline",
+    "remote": "origin",
+    "remote_repository": "https://github.com/2ngomar27-png/-.git",
+    "branch": "arena/e5fe4c6d-repo",
+    "base_commit": "0ccdb50afa01c4cb40d01770d8c2b289b4ee8fcf",
+    "head_at_start": "0ccdb50afa01c4cb40d01770d8c2b289b4ee8fcf",
+    "status_at_start": "clean",
+    "tracked_inventory_at_start": ["README.md"],
+    "delivery_scope": "current branch only; sample and setup files; no full-episode render",
+    "commit_and_push_status_at_report_creation": "pending"
+  },
+  "environment": {
+    "python": "3.11.2",
+    "pip_after_upgrade": "26.3.1",
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "git": "2.39.5",
+    "cmake": "4.5.1 (project virtualenv)",
+    "gcc": "12.2.0",
+    "make": "4.3",
+    "system_ffmpeg": false,
+    "system_ffprobe": false,
+    "chromium_or_chrome": false,
+    "playwright": false,
+    "fontconfig_cli": false,
+    "fontconfig_note": "The renderer uses bundled IBM Plex Sans Arabic files directly; it does not depend on fc-match/fc-list."
+  },
+  "python_dependencies_installed": {
+    "edge-tts": "7.4.2",
+    "arabic-reshaper": "3.1.0",
+    "python-bidi": "0.6.12",
+    "Pillow": "13.0.0",
+    "CairoSVG": "2.9.1",
+    "faster-whisper": "1.2.1",
+    "imageio-ffmpeg": "0.8.2",
+    "PyYAML": "6.0.5",
+    "piper-tts": "1.9.2",
+    "cmake": "4.5.1",
+    "av": "18.1.1"
+  },
+  "node_dependencies_installed": {
+    "install": "npm install --no-audit --no-fund completed; 244 packages added",
+    "remotion": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/bundler": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript_check": "npm run check:remotion / tsc --noEmit passed",
+    "remotion_versions_check": "passed; all Remotion packages at 4.0.550"
+  },
+  "assets": {
+    "arabic_font_regular": {
+      "path": "stickman-psych-pipeline/assets/fonts/IBMPlexSansArabic-Regular.ttf",
+      "bytes": 235924
+    },
+    "arabic_font_bold": {
+      "path": "stickman-psych-pipeline/assets/fonts/IBMPlexSansArabic-Bold.ttf",
+      "bytes": 246992
+    },
+    "font_license": "stickman-psych-pipeline/assets/fonts/OFL.txt",
+    "espeak_ng": {
+      "version": "1.52.0",
+      "voice": "ar",
+      "source": "https://codeload.github.com/espeak-ng/espeak-ng/tar.gz/refs/tags/1.52.0",
+      "installed_into": "stickman-psych-pipeline/.venv",
+      "arabic_voice_listed": true
+    }
+  },
+  "project_inventory": {
+    "prior_pipeline_in_this_checkout": false,
+    "source_brief": "/tmp/arena-coding-uploads/stickman mindset.md",
+    "script_json_found_before_work": false,
+    "original_audio_found": false,
+    "original_video_found": false,
+    "note": "The current branch started with README.md only. No source audio was present; narration in the review sample is new. No original audio was overwritten, retimed, or time-stretched."
+  },
+  "provider_and_renderer_attempts": [
+    {
+      "stage": "Arabic neural TTS — Edge TTS",
+      "status": "failed_connection",
+      "attempt": "Short Arabic test with edge-tts 7.4.2 using ar-SA-HamedNeural",
+      "reason": "ClientConnectorError / ConnectionResetError while connecting to speech.platform.bing.com:443",
+      "fallback": "Local Arabic eSpeak NG 1.52.0; the local voice works, but is synthetic and not represented as a premium neural voice."
+    },
+    {
+      "stage": "Arabic local neural TTS — Piper",
+      "status": "not_usable_no_voice_model",
+      "attempt": "Installed piper-tts 1.9.2 and checked the configured model/config paths",
+      "reason": "No Arabic ONNX voice weights/config are present. The package alone is not a voice. Voice-model hosting is outside the network hosts allowed for this run.",
+      "fallback": "eSpeak NG Arabic voice."
+    },
+    {
+      "stage": "Arabic offline TTS — eSpeak NG",
+      "status": "passed",
+      "attempt": "Built from GitHub codeload tag 1.52.0 with the project-local CMake; listed Arabic voice ar; generated six vocalized scene WAVs.",
+      "result": "26.641-second mono narration at 48 kHz; no tempo/time-stretch filter."
+    },
+    {
+      "stage": "Automatic transcription — Faster-Whisper",
+      "status": "fallback_model_not_cached",
+      "attempt": "Checked configured local tiny-model path",
+      "reason": "workspace/models/faster-whisper-tiny is absent; downloading weights from Hugging Face is outside the permitted network hosts.",
+      "fallback": "Six sentence-level caption windows aligned to measured audio-clips; explicitly not word-level timestamps."
+    },
+    {
+      "stage": "Remotion browser preflight",
+      "status": "failed_download_fallback_used",
+      "attempt": "remotion browser ensure --quiet",
+      "reason": "Chrome Headless Shell download from remotion.media was reset before TLS completed; Chromium/Playwright is not installed.",
+      "fallback": "Portable Pillow scene renderer with imageio-ffmpeg bundled FFmpeg. Remotion packages and a typed React composition remain installed; TypeScript and package-version checks passed."
+    },
+    {
+      "stage": "FFmpeg system executable",
+      "status": "not_installed_fallback_used",
+      "reason": "No system ffmpeg/ffprobe executable found.",
+      "fallback": "imageio-ffmpeg 0.8.2 bundled FFmpeg v9.0.2; PyAV 18.1.1 used to inspect the finished MP4."
+    }
+  ],
+  "smoke_test": {
+    "status": "passed",
+    "audio": {
+      "status": "passed",
+      "provider": "eSpeak NG Arabic voice ar",
+      "tts_rate_setting_wpm": 200,
+      "narration_duration_seconds": 26.641,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "script_scenes": 6,
+      "vocalized_and_display_text_separate": true,
+      "audio_time_stretch_applied": false,
+      "original_audio_found": false,
+      "measured_non_silent_pcm": true
+    },
+    "rtl_render": {
+      "status": "passed",
+      "font": "IBM Plex Sans Arabic",
+      "pipeline": ["arabic_reshaper.reshape", "bidi.algorithm.get_display"],
+      "connected_glyphs_and_visual_rtl_order": true,
+      "proof_image": "stickman-psych-pipeline/workspace/qa/rtl-proof.png (ignored QA artifact)"
+    },
+    "ffmpeg_3s_encode": {
+      "status": "passed",
+      "duration_seconds": 3.0,
+      "resolution": "1920x1080",
+      "video_codec": "H.264",
+      "audio_codec": "AAC",
+      "full_decode_check": "passed",
+      "ffmpeg_version": "n9.0.2-17-g2a571b6068-20260930",
+      "qa_output": "stickman-psych-pipeline/workspace/smoke/ffmpeg_3s_1920x1080.mp4 (ignored QA artifact)"
+    },
+    "remotion_typecheck": "passed",
+    "remotion_browser_render": "not run: browser download failed; documented Python/Pillow + FFmpeg fallback used",
+    "whisper_word_timestamps": "not run: Arabic model weights unavailable locally"
+  },
+  "review_sample": {
+    "status": "rendered_for_user_review",
+    "video": "stickman-psych-pipeline/output/review/psych_001_review_1920x1080.mp4",
+    "contact_sheet": "stickman-psych-pipeline/output/review/psych_001_review_contact_sheet.jpg",
+    "separate_narration_wav": "stickman-psych-pipeline/output/review/psych_001_narration_arabic.wav",
+    "duration_seconds": 27.083,
+    "narration_duration_seconds": 26.641,
+    "resolution": "1920x1080",
+    "frame_rate_fps": 24,
+    "video_frames": 650,
+    "video_codec": "H.264",
+    "audio_codec": "AAC",
+    "tts_voice": "eSpeak NG ar (offline synthetic fallback; replace with neural Arabic voice for premium publication)",
+    "caption_timing": "sentence-level measured clip windows; not word-level",
+    "source_audio_speed_changed": false,
+    "full_episode_render_started": false,
+    "awaiting_user_review_before_any_full_episode": true
+  },
+  "fallbacks_used": [
+    "Edge TTS endpoint unavailable; recorded TLS reset and used offline eSpeak NG for Arabic narration.",
+    "Piper installed without an Arabic voice model; no model weights were invented or downloaded from an unapproved host.",
+    "Faster-Whisper model weights unavailable; used measured sentence-level captions and disclosed the absence of word timestamps.",
+    "Remotion Chrome download blocked; rendered deterministic Pillow graphics and encoded with imageio-ffmpeg FFmpeg.",
+    "No original audio existed, so the sample contains separate newly generated narration and no source-audio edits."
+  ],
+  "full_episode_render_started": false,
+  "delivery": {
+    "files_to_commit": [
+      "stickman-psych-pipeline/",
+      "workspace/env-report.json"
+    ],
+    "required_branch": "arena/e5fe4c6d-repo",
+    "push_target": "origin/arena/e5fe4c6d-repo only",
+    "commit_and_push_status": "pending"
+  }
+}

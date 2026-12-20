@@ -1,0 +1,13 @@
+{
+  "video": "output/review/psych_001_review_1920x1080.mp4",
+  "contact_sheet": "output/review/psych_001_review_contact_sheet.jpg",
+  "resolution": "1920x1080",
+  "fps": 24,
+  "video_duration_seconds": 27.083,
+  "narration_duration_seconds": 26.641,
+  "frame_count": 650,
+  "codec": "H.264 / AAC",
+  "full_episode_render_started": false,
+  "audio_time_stretch_applied": false,
+  "renderer": "Pillow Arabic-RTL scene renderer + imageio-ffmpeg bundled FFmpeg (Remotion Chrome download unavailable)"
+}

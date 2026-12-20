@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+workspace/audio/
+workspace/frames/
+workspace/render_frames/
+workspace/models/
+workspace/smoke/
+workspace/qa/
+assets/audio/piper/*.onnx
+assets/audio/piper/*.onnx.json
+output/long/
+output/shorts/

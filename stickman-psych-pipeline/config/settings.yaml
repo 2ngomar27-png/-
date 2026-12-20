@@ -1,0 +1,80 @@
+project:
+  video_id: psych_001_review
+  title: "قاعدة الدقيقتين لكسر التسويف"
+  language_style: "فصحى مبسطة"
+  target_duration_seconds: [18, 28]
+  sample_only: true
+  full_episode_render_allowed: false
+
+render:
+  fps: 24
+  width: 1920
+  height: 1080
+  jpeg_quality: 92
+  background: "#F5F5F5"
+  white: "#FFFFFF"
+  ink: "#1D3557"
+  accent: "#E63946"
+  muted: "#A8B5C2"
+  positive: "#2A9D8F"
+  caption_background: "#1D3557"
+  caption_color: "#FFFFFF"
+
+fonts:
+  arabic: "assets/fonts/IBMPlexSansArabic-Regular.ttf"
+  arabic_bold: "assets/fonts/IBMPlexSansArabic-Bold.ttf"
+  caption_family: "IBM Plex Sans Arabic"
+
+tts:
+  provider_order: ["edge-tts", "piper", "espeak-ng", "manual-api-handoff"]
+  edge_enabled: false
+  edge_voice: "ar-SA-HamedNeural"
+  edge_probe_failure: "ClientConnectorError: TLS connection reset by speech.platform.bing.com:443"
+  piper_model: "assets/audio/piper/ar_JO-kareem-medium.onnx"
+  piper_config: "assets/audio/piper/ar_JO-kareem-medium.onnx.json"
+  espeak_voice: "ar"
+  espeak_rate_wpm: 200
+  espeak_pitch: 48
+  espeak_amplitude: 170
+  sample_rate: 48000
+  scene_pause_seconds: 0.12
+  preserve_audio_speed_and_timing: true
+  forbid_atempo: true
+  cartesia_api_key_env: "CARTESIA_API_KEY"
+  elevenlabs_api_key_env: "ELEVENLABS_API_KEY"
+  api_handoff_note: "Optional adapters may read an already-configured environment variable; never store keys in JSON, YAML, source, or chat."
+
+whisper:
+  model_size: "tiny"
+  model_path: "workspace/models/faster-whisper-tiny"
+  device: "cpu"
+  compute_type: "int8"
+  language: "ar"
+  local_model_only: true
+  beam_size: 3
+
+captions:
+  font_size: 54
+  highlight_color: "&H00395EE6"
+  outline_color: "&H001D3557"
+  words_per_event: 1
+  margin_v: 66
+  margin_lr: 96
+
+encoding:
+  video_codec: "libx264"
+  preset: "medium"
+  crf: 19
+  audio_codec: "aac"
+  audio_bitrate: "192k"
+  audio_sample_rate: 48000
+  audio_channels: 1
+  output_file: "output/review/psych_001_review_1920x1080.mp4"
+  contact_sheet: "output/review/psych_001_review_contact_sheet.jpg"
+
+production_rules:
+  source_audio_must_remain_untouched: true
+  speech_audio_may_not_be_time_stretched: true
+  keep_vocalized_narration_separate_from_display: true
+  arabic_processing: ["arabic_reshaper.reshape", "bidi.algorithm.get_display"]
+  render_full_episode_before_approval: false
